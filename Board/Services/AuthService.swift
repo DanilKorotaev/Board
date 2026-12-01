@@ -69,12 +69,6 @@ final class AuthService {
     }
 }
 
-enum Seed {
-    static let email = "ada@lecture.test"
-    static let password = "lecture"
-    static let uid = "ada"
-}
-
 enum AuthError: LocalizedError {
     case emptyEmail
     case invalidEmail

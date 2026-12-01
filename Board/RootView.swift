@@ -14,5 +14,8 @@ struct RootView: View {
             ProfileTab(auth: auth)
                 .tabItem { Label("Профиль", systemImage: "person") }
         }
+        .task(id: auth.session?.uid) {
+            likes.watchCurrentUser()
+        }
     }
 }

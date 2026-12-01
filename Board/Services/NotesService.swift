@@ -33,13 +33,6 @@ final class NotesService {
         collection.document(id)
     }
 
-    func changeLikeCount(noteID: String, delta: Int) {
-        guard let index = notes.firstIndex(where: { $0.id == noteID }) else { return }
-        var note = notes[index]
-        note.likeCount = max(0, note.likeCount + delta)
-        notes[index] = note
-    }
-
     private func listen() {
         listener = collection
             .order(by: "createdAt", descending: true)
