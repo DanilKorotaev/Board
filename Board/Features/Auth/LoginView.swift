@@ -18,7 +18,9 @@ struct LoginView: View {
             submitTitle: "Войти",
             alternateTitle: "Создать аккаунт",
             onSubmit: {
-                if model.submit() { onSuccess() }
+                Task {
+                    if await model.submit() { onSuccess() }
+                }
             },
             onAlternate: onSignUp
         )

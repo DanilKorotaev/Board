@@ -15,6 +15,7 @@ final class AuthViewModel {
     var password = ""
     var confirmation = ""
     var errorMessage: String?
+    var isSubmitting = false
 
     init(auth: AuthService, mode: Mode) {
         self.auth = auth
@@ -25,13 +26,16 @@ final class AuthViewModel {
         errorMessage = nil
     }
 
-    func submit() -> Bool {
+    func submit() async -> Bool {
+        guard !isSubmitting else { return false }
+        isSubmitting = true
+        defer { isSubmitting = false }
         do {
             switch mode {
             case .signIn:
-                try auth.signIn(email: email, password: password)
+                try await auth.signIn(email: email, password: password)
             case .signUp:
-                try auth.signUp(email: email, password: password, confirmation: confirmation)
+                try await auth.signUp(email: email, password: password, confirmation: confirmation)
             }
             errorMessage = nil
             return true

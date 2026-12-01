@@ -12,6 +12,6 @@ final class ProfileViewModel {
     var email: String? { auth.session?.email }
 
     func signOut() {
-        auth.signOut()
+        try? auth.signOut()
     }
 }

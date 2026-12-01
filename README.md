@@ -1,16 +1,14 @@
 # Доска
 
-Учебный проект лекции Firebase. Скелет без Firebase: экраны, MVVM и данные в памяти.
+Учебный проект лекции Firebase. Экраны и MVVM с первого тега. Firebase подключается по одному сервису.
 
 Открыть `Board.xcodeproj`. Схема `Board`, симулятор iPhone.
 
-`step-00-shell` — экраны без Firebase. `step-01-firebase` — SDK и `FirebaseClient`, данные всё ещё в памяти. `GoogleService-Info.plist` в git не входит: его кладут в `Board/` локально. GitHub пока нет.
-
-Переключение, когда теги будут:
+`step-00-shell` — экраны без Firebase, данные в памяти. `step-01-firebase` — SDK и `FirebaseClient`, поведение то же. `step-02-auth` — вход и регистрация в Authentication. Записки и лайки всё ещё в памяти. `GoogleService-Info.plist` в git не входит: его кладут в `Board/` локально. GitHub пока нет.
 
 ```bash
 git checkout step-00-shell
-git checkout main
+git checkout step-02-auth
 ```
 
-Учебный аккаунт скелета: `ada@lecture.test` / `lecture`. Он уже лайкнул записку «Берём Firestore, не свой сервер». Аккаунт живёт только в памяти этого запуска.
+На `step-00` учебный аккаунт `ada@lecture.test` / `lecture` живёт только в памяти запуска и уже лайкнул записку «Берём Firestore, не свой сервер». С `step-02` этого пользователя нет, пока его не создать на экране регистрации: тогда он появляется в консоли Authentication. Лайк Ады привязан к локальному uid и в избранном нового аккаунта не виден.

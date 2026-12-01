@@ -1,3 +1,4 @@
+import FirebaseAuth
 import Foundation
 import Observation
 
@@ -5,38 +6,56 @@ import Observation
 @Observable
 final class AuthService {
     private let firebase: FirebaseClient
+    private var listener: NSObjectProtocol?
     private(set) var session: Session?
     var isSignedIn: Bool { session != nil }
 
     init(firebase: FirebaseClient) {
         self.firebase = firebase
+        session = Self.session(from: Auth.auth().currentUser)
+        listener = Auth.auth().addStateDidChangeListener { [weak self] _, user in
+            let session = Self.session(from: user)
+            Task { @MainActor in
+                self?.session = session
+            }
+        }
     }
 
-    private var accounts: [String: Account] = [
-        Seed.email: Account(uid: Seed.uid, password: Seed.password)
-    ]
-
-    func signIn(email: String, password: String) throws {
+    func signIn(email: String, password: String) async throws {
         let email = try validatedEmail(email)
         guard password.count >= 6 else { throw AuthError.shortPassword }
-        guard let account = accounts[email], account.password == password else {
-            throw AuthError.invalidCredentials
+        do {
+            let result = try await Auth.auth().signIn(withEmail: email, password: password)
+            session = Self.session(from: result.user)
+        } catch let error as AuthError {
+            throw error
+        } catch {
+            throw AuthError(error)
         }
-        session = Session(uid: account.uid, email: email)
     }
 
-    func signUp(email: String, password: String, confirmation: String) throws {
+    func signUp(email: String, password: String, confirmation: String) async throws {
         let email = try validatedEmail(email)
         guard password.count >= 6 else { throw AuthError.shortPassword }
         guard password == confirmation else { throw AuthError.passwordMismatch }
-        guard accounts[email] == nil else { throw AuthError.emailTaken }
-        let account = Account(uid: UUID().uuidString, password: password)
-        accounts[email] = account
-        session = Session(uid: account.uid, email: email)
+        do {
+            let result = try await Auth.auth().createUser(withEmail: email, password: password)
+            session = Self.session(from: result.user)
+        } catch let error as AuthError {
+            throw error
+        } catch {
+            throw AuthError(error)
+        }
     }
 
-    func signOut() {
+    func signOut() throws {
+        try Auth.auth().signOut()
         session = nil
+    }
+
+    private nonisolated static func session(from user: User?) -> Session? {
+        guard let user else { return nil }
+        return Session(uid: user.uid, email: user.email ?? "")
     }
 
     private func validatedEmail(_ raw: String) throws -> String {
@@ -48,11 +67,6 @@ final class AuthService {
         }
         return email
     }
-}
-
-struct Account {
-    let uid: String
-    let password: String
 }
 
 enum Seed {
@@ -68,6 +82,9 @@ enum AuthError: LocalizedError {
     case passwordMismatch
     case invalidCredentials
     case emailTaken
+    case network
+    case providerDisabled
+    case unknown
 
     var errorDescription: String? {
         switch self {
@@ -83,6 +100,38 @@ enum AuthError: LocalizedError {
             "Неверная почта или пароль"
         case .emailTaken:
             "Эта почта уже зарегистрирована"
+        case .network:
+            "Нет связи с Firebase"
+        case .providerDisabled:
+            "В консоли не включён вход по почте"
+        case .unknown:
+            "Не удалось войти"
+        }
+    }
+}
+
+extension AuthError {
+    init(_ error: Error) {
+        let nsError = error as NSError
+        guard nsError.domain == AuthErrors.domain, let code = AuthErrorCode(rawValue: nsError.code) else {
+            self = .unknown
+            return
+        }
+        switch code {
+        case .invalidEmail:
+            self = .invalidEmail
+        case .wrongPassword, .userNotFound, .invalidCredential:
+            self = .invalidCredentials
+        case .emailAlreadyInUse:
+            self = .emailTaken
+        case .weakPassword:
+            self = .shortPassword
+        case .networkError:
+            self = .network
+        case .operationNotAllowed:
+            self = .providerDisabled
+        default:
+            self = .unknown
         }
     }
 }

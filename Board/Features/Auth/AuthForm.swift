@@ -23,6 +23,7 @@ struct AuthForm: View {
                 }
                 Button(submitTitle, action: onSubmit)
                     .buttonStyle(BoardPrimaryButtonStyle())
+                    .disabled(model.isSubmitting)
                     .padding(.top, 8)
                 Button(alternateTitle, action: onAlternate)
                     .font(.body.weight(.semibold))
