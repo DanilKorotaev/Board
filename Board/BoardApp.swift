@@ -7,9 +7,10 @@ struct BoardApp: App {
     @State private var likes: LikesService
 
     init() {
-        let auth = AuthService()
-        let notes = NotesService()
-        let likes = LikesService(notes: notes)
+        let firebase = FirebaseClient()
+        let auth = AuthService(firebase: firebase)
+        let notes = NotesService(firebase: firebase)
+        let likes = LikesService(firebase: firebase, notes: notes)
         _auth = State(initialValue: auth)
         _notes = State(initialValue: notes)
         _likes = State(initialValue: likes)

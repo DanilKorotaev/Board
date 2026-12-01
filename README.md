@@ -4,7 +4,7 @@
 
 Открыть `Board.xcodeproj`. Схема `Board`, симулятор iPhone.
 
-Сейчас в git только `step-00-shell`, и на нём же `main`. Следующие теги появятся после замечаний. GitHub пока нет.
+`step-00-shell` — экраны без Firebase. `step-01-firebase` — SDK и `FirebaseClient`, данные всё ещё в памяти. `GoogleService-Info.plist` в git не входит: его кладут в `Board/` локально. GitHub пока нет.
 
 Переключение, когда теги будут:
 

@@ -4,7 +4,12 @@ import Observation
 @MainActor
 @Observable
 final class NotesService {
+    private let firebase: FirebaseClient
     private(set) var notes: [Note] = Note.samples
+
+    init(firebase: FirebaseClient) {
+        self.firebase = firebase
+    }
 
     func add(text: String, author: Session) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)

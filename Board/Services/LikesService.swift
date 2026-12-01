@@ -4,12 +4,14 @@ import Observation
 @MainActor
 @Observable
 final class LikesService {
+    private let firebase: FirebaseClient
     private let notes: NotesService
     private var likedByUser: [String: Set<String>] = [
         Seed.uid: [Note.adaLikedID]
     ]
 
-    init(notes: NotesService) {
+    init(firebase: FirebaseClient, notes: NotesService) {
+        self.firebase = firebase
         self.notes = notes
     }
 

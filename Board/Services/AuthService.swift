@@ -4,8 +4,13 @@ import Observation
 @MainActor
 @Observable
 final class AuthService {
+    private let firebase: FirebaseClient
     private(set) var session: Session?
     var isSignedIn: Bool { session != nil }
+
+    init(firebase: FirebaseClient) {
+        self.firebase = firebase
+    }
 
     private var accounts: [String: Account] = [
         Seed.email: Account(uid: Seed.uid, password: Seed.password)
