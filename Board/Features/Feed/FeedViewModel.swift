@@ -14,6 +14,7 @@ final class FeedViewModel {
     }
 
     var notes: [Note] { notesService.notes }
+    var loadError: String? { notesService.loadError }
 
     func isLiked(_ note: Note) -> Bool {
         likes.isLiked(note.id, by: auth.session?.uid)

@@ -19,9 +19,16 @@ struct ComposeView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .trailing)
+            if let errorMessage = model.errorMessage {
+                Text(errorMessage)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
             Button("Опубликовать") {
-                if model.publish() {
-                    onPublished()
+                Task {
+                    if await model.publish() {
+                        onPublished()
+                    }
                 }
             }
             .buttonStyle(BoardPrimaryButtonStyle())

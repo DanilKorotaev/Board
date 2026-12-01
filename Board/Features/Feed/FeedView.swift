@@ -49,6 +49,19 @@ struct FeedView: View {
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 10) {
+                if let loadError = model.loadError {
+                    Text(loadError)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                if model.notes.isEmpty && model.loadError == nil {
+                    Text("Пока пусто. Первая записка создаст коллекцию notes.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 8)
+                }
                 ForEach(model.notes) { note in
                     NoteCard(note: note, isLiked: model.isLiked(note)) {
                         if let route = model.likeTapped(note) {

@@ -19,6 +19,7 @@ final class ComposeViewModel {
         self.notes = notes
     }
 
+    var errorMessage: String?
     var countText: String { "\(text.count) / \(Note.maxTextLength)" }
 
     var canPublish: Bool {
@@ -26,9 +27,15 @@ final class ComposeViewModel {
         return !trimmed.isEmpty && auth.isSignedIn
     }
 
-    func publish() -> Bool {
+    func publish() async -> Bool {
         guard let session = auth.session, canPublish else { return false }
-        notes.add(text: text, author: session)
-        return true
+        do {
+            try await notes.add(text: text, author: session)
+            errorMessage = nil
+            return true
+        } catch {
+            errorMessage = "Сервер отклонил запись. Откройте правила Firestore."
+            return false
+        }
     }
 }
