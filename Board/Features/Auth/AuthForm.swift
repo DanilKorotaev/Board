@@ -48,7 +48,7 @@ struct AuthForm: View {
                 if secure {
                     SecureField("", text: text)
                 } else {
-                    TextField("ada@lecture.test", text: text)
+                    TextField("", text: text)
                         .textInputAutocapitalization(.never)
                         .keyboardType(.emailAddress)
                         .autocorrectionDisabled()
