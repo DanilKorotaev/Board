@@ -6,13 +6,15 @@ import Observation
 @Observable
 final class NotesService {
     private let firebase: FirebaseClient
+    private let analytics: AnalyticsService
     private let collection: CollectionReference
     private var listener: ListenerRegistration?
     private(set) var notes: [Note] = []
     private(set) var loadError: String?
 
-    init(firebase: FirebaseClient) {
+    init(firebase: FirebaseClient, analytics: AnalyticsService) {
         self.firebase = firebase
+        self.analytics = analytics
         collection = Firestore.firestore().collection("notes")
         listen()
     }
@@ -27,6 +29,7 @@ final class NotesService {
             "createdAt": FieldValue.serverTimestamp(),
             "likeCount": 0
         ])
+        analytics.log(.noteAdded)
     }
 
     func document(_ id: String) -> DocumentReference {

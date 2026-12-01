@@ -8,9 +8,11 @@ struct BoardApp: App {
 
     init() {
         let firebase = FirebaseClient()
-        let auth = AuthService(firebase: firebase)
-        let notes = NotesService(firebase: firebase)
-        let likes = LikesService(firebase: firebase, notes: notes, auth: auth)
+        let analytics = AnalyticsService(firebase: firebase)
+        let auth = AuthService(firebase: firebase, analytics: analytics)
+        let notes = NotesService(firebase: firebase, analytics: analytics)
+        let likes = LikesService(firebase: firebase, notes: notes, auth: auth, analytics: analytics)
+        analytics.log(.open)
         _auth = State(initialValue: auth)
         _notes = State(initialValue: notes)
         _likes = State(initialValue: likes)

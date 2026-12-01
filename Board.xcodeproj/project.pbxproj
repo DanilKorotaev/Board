@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0CDF38ABF1B3B2BCD83891FC /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D57B1421F747DA990F09E287 /* GoogleService-Info.plist */; };
+		0EC51390634834C9F0B639EC /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BAA740997F72D5996CE9A41 /* AnalyticsService.swift */; };
 		17245C1AE278B60D930FC35A /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 3233ED6E632121A7B5BA97C3 /* FirebaseAnalytics */; };
 		1F8D266B611B4A19DCB7BB6D /* FavoritesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC417B868F77F2BA3971117D /* FavoritesViewModel.swift */; };
 		2B4AAED43422A291A679E34B /* NotesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0CEE57FBFE6149163A7EBA /* NotesService.swift */; };
@@ -38,6 +39,7 @@
 
 /* Begin PBXFileReference section */
 		093143F6C33C6876814045C2 /* LikesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikesService.swift; sourceTree = "<group>"; };
+		0BAA740997F72D5996CE9A41 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		1314C30D2085FC4ECF31FDE2 /* ComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeView.swift; sourceTree = "<group>"; };
 		24770B3906B8FA1A5DFA3171 /* SignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
 		3521E691BF79813C14F2A322 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 		547DFCCB0572354B2FF3DD4A /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				0BAA740997F72D5996CE9A41 /* AnalyticsService.swift */,
 				E6A02C552641454C8707F04C /* AuthService.swift */,
 				093143F6C33C6876814045C2 /* LikesService.swift */,
 				3C0CEE57FBFE6149163A7EBA /* NotesService.swift */,
@@ -271,6 +274,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0EC51390634834C9F0B639EC /* AnalyticsService.swift in Sources */,
 				76DB045611EA50957CA2D43B /* AuthForm.swift in Sources */,
 				A29EB9AEFC3A0BEBFB285F84 /* AuthService.swift in Sources */,
 				FB561FCCAEC843166C275A2C /* AuthViewModel.swift in Sources */,

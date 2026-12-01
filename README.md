@@ -4,7 +4,7 @@
 
 Открыть `Board.xcodeproj`. Схема `Board`, симулятор iPhone.
 
-`step-00-shell` — экраны без Firebase, данные в памяти. `step-01-firebase` — SDK и `FirebaseClient`, поведение то же. `step-02-auth` — вход и регистрация в Authentication. `step-03-notes` — лента в Firestore. Лайк на этом теге ещё локальный, снимок ленты его перезатирает. `GoogleService-Info.plist` в git не входит: его кладут в `Board/` локально. GitHub пока нет.
+`step-00-shell` — экраны без Firebase, данные в памяти. `step-01-firebase` — SDK и `FirebaseClient`, поведение то же. `step-02-auth` — вход и регистрация в Authentication. `step-03-notes` — лента в Firestore. Лайк на этом теге ещё локальный, снимок ленты его перезатирает. `step-04-likes` — лайк и избранное в Firestore. `step-05-analytics` — события `board_open`, `login`, `note_added`, `note_liked`. В схеме запуска включён `-FIRAnalyticsDebugEnabled`. `GoogleService-Info.plist` в git не входит: его кладут в `Board/` локально. GitHub пока нет.
 
 ```bash
 git checkout step-00-shell

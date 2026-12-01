@@ -8,15 +8,17 @@ final class LikesService {
     private let firebase: FirebaseClient
     private let notes: NotesService
     private let auth: AuthService
+    private let analytics: AnalyticsService
     private let collection: CollectionReference
     private var listener: ListenerRegistration?
     private var watchedUID: String?
     private(set) var likedNoteIDs: Set<String> = []
 
-    init(firebase: FirebaseClient, notes: NotesService, auth: AuthService) {
+    init(firebase: FirebaseClient, notes: NotesService, auth: AuthService, analytics: AnalyticsService) {
         self.firebase = firebase
         self.notes = notes
         self.auth = auth
+        self.analytics = analytics
         collection = Firestore.firestore().collection("likes")
     }
 
@@ -53,24 +55,30 @@ final class LikesService {
         let noteRef = notes.document(noteID)
         let database = Firestore.firestore()
         Task {
-            try? await database.runTransaction { transaction, errorPointer in
-                do {
-                    let like = try transaction.getDocument(likeRef)
-                    let note = try transaction.getDocument(noteRef)
-                    let current = Self.intValue(note.data()?["likeCount"])
-                    if like.exists {
-                        transaction.deleteDocument(likeRef)
-                        transaction.updateData(["likeCount": current - 1], forDocument: noteRef)
-                    } else {
-                        transaction.setData(["noteId": noteID, "userId": userID], forDocument: likeRef)
-                        transaction.updateData(["likeCount": current + 1], forDocument: noteRef)
+            do {
+                let result = try await database.runTransaction { transaction, errorPointer in
+                    do {
+                        let like = try transaction.getDocument(likeRef)
+                        let note = try transaction.getDocument(noteRef)
+                        let current = Self.intValue(note.data()?["likeCount"])
+                        let adding = !like.exists
+                        if adding {
+                            transaction.setData(["noteId": noteID, "userId": userID], forDocument: likeRef)
+                            transaction.updateData(["likeCount": current + 1], forDocument: noteRef)
+                        } else {
+                            transaction.deleteDocument(likeRef)
+                            transaction.updateData(["likeCount": current - 1], forDocument: noteRef)
+                        }
+                        return NSNumber(value: adding)
+                    } catch let error as NSError {
+                        errorPointer?.pointee = error
+                        return NSNumber(value: false)
                     }
-                    return nil
-                } catch let error as NSError {
-                    errorPointer?.pointee = error
-                    return nil
                 }
-            }
+                if (result as? NSNumber)?.boolValue == true {
+                    analytics.log(.noteLiked)
+                }
+            } catch {}
         }
     }
 

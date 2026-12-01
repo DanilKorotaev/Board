@@ -6,12 +6,14 @@ import Observation
 @Observable
 final class AuthService {
     private let firebase: FirebaseClient
+    private let analytics: AnalyticsService
     private var listener: NSObjectProtocol?
     private(set) var session: Session?
     var isSignedIn: Bool { session != nil }
 
-    init(firebase: FirebaseClient) {
+    init(firebase: FirebaseClient, analytics: AnalyticsService) {
         self.firebase = firebase
+        self.analytics = analytics
         session = Self.session(from: Auth.auth().currentUser)
         listener = Auth.auth().addStateDidChangeListener { [weak self] _, user in
             let session = Self.session(from: user)
@@ -27,6 +29,7 @@ final class AuthService {
         do {
             let result = try await Auth.auth().signIn(withEmail: email, password: password)
             session = Self.session(from: result.user)
+            analytics.log(.login)
         } catch let error as AuthError {
             throw error
         } catch {
@@ -41,6 +44,7 @@ final class AuthService {
         do {
             let result = try await Auth.auth().createUser(withEmail: email, password: password)
             session = Self.session(from: result.user)
+            analytics.log(.login)
         } catch let error as AuthError {
             throw error
         } catch {

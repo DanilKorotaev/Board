@@ -34,3 +34,11 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_CFBundleDisplayName: Доска
         OTHER_LDFLAGS: $(inherited) -ObjC
+schemes:
+  Board:
+    build:
+      targets:
+        Board: all
+    run:
+      commandLineArguments:
+        "-FIRAnalyticsDebugEnabled": true
